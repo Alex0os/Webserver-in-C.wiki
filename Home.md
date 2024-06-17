@@ -10,6 +10,4 @@ There will be more topics that these pages will cover, but the 3 points mentione
 
 With nothing more to add, you can check the following topics:
 
-### COMING SOON
-
-Change to see if it can be updated to the remote repo
++ [Sockets and HTTP server](Sockets and HTTP server.md)
