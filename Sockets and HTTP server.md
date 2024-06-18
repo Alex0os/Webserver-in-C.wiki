@@ -13,7 +13,7 @@ Within the programming constructs that "Berkeley sockets" (a.k.a "BSD sockets")
 offer, there are 5 functions that are of interest right now (all of them
 provided by "sys/socket.h"):
 
-1. socket(int domain, int type, int protocol)
+## 1. socket(int domain, int type, int protocol)
 
 The "socket()" function is nothing more than an abstraction that creates the
 socket itself. An endpoint where its connection protocol and other properties
