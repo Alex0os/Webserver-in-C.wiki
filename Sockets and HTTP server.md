@@ -29,7 +29,7 @@ that concern the project are:
 
 * int domain: defines the protocol of the socket. We already defined that with
   the 2 previous arguments, so we put 0 so the value doesn't compromise the
-  defined parameters
+  defined parameters.
 
 The function returns a file descriptor, a non-negative integer that the
 executed process that ran the function and then will interact with the socket
@@ -39,9 +39,39 @@ will use to get access to the socket.
 
 A socket is just a bunch of resources linked to the file descriptor that we
 mentioned earlier, where you can find buffers, control blocks, data-streams and
-other structures that will be used to receive and send information
+other structures that will be used to receive and send information.
 
 2. bind()
+
+This function is used to associate the created socket to an address and port
+to be identified and found on the internet. It take 3 arguments.
+
+* int socketfd: The socket file descriptor returned by the "socket()" function.
+
+* cons struct sockaddr* addr: A pointer to a kind of struct that is given by
+  the same "socket.h" header file. There are 2 type of "sockaddr" structs:
+  "sockaddr_in" and "sockaddr_in6" and it has to be chosen based on the domain
+  family defined on the "socket()" function first argument. This project set
+  the socket's domain family to IPv4, so the struct MUST be "sockaddr_in".
+
+  This struct has 3 members:
+    
+    + sin_family: It specifies (again) the domain family. You have to assign
+       the same value that you passed to the first argument in "socket()" 
+       function.
+
+    + sin_port: Assign the port of the socket. You must use the "htons()"
+      function first to convert the byte order of the port number. Why? because
+      the network uses a different arrange of bytes than the computer
+      architecture does, so the information won't be able to be read.
+
+    + sin_addr.s_addr = Is the member that assings the address. For
+      convenience, INADDR_ANY is used.
+
+* int addrlen: The size of the "sockaddr" struct used.
+
+Whit this, the socket is *ready to be used and listen for requested connections*
+
 3. listen()
 4. accept()
 5. send()
