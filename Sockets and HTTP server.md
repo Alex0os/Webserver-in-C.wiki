@@ -1,4 +1,4 @@
-## What are sockets?
+# What are sockets?
 
 Sockets are an abstraction of the complex connection system between 2 endpoints
 on a network, allowing developers to create programs that can send and receive
@@ -41,14 +41,14 @@ A socket is just a bunch of resources linked to the file descriptor that we
 mentioned earlier, where you can find buffers, control blocks, data-streams and
 other structures that will be used to receive and send information.
 
-2. bind()
+## 2. bind(int socketfd, const struct sockaddr* addr, int addrlen)
 
 This function is used to associate the created socket to an address and port
 to be identified and found on the internet. It take 3 arguments.
 
 * int socketfd: The socket file descriptor returned by the "socket()" function.
 
-* cons struct sockaddr* addr: A pointer to a kind of struct that is given by
+* const struct sockaddr* addr: A pointer to a kind of struct that is given by
   the same "socket.h" header file. There are 2 type of "sockaddr" structs:
   "sockaddr_in" and "sockaddr_in6" and it has to be chosen based on the domain
   family defined on the "socket()" function first argument. This project set
@@ -72,7 +72,19 @@ to be identified and found on the internet. It take 3 arguments.
 
 Whit this, the socket is *ready to be used and listen for requested connections*
 
-3. listen()
+## 3. listen(int socketfd, int backlog)
+
+Given the socket descriptor and an non-negative integer as first and second
+argument respectively, this function marks the socket as a passive one. A
+passive socket is a socket that is set to receive and enqueue *incoming
+connection requests*.
+
+* int socketfd: As mentioned before, is the descriptor of the created and
+  already set socket
+
+* int backlog: It asigns the maxiamount of enqueued requests that will
+  be left to wait while the socket is accepting or rejecting requests.
+
 4. accept()
 5. send()
 
